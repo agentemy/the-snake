@@ -18,8 +18,9 @@ APPLE_COLOR = (255, 0, 0)
 SNAKE_COLOR = (0, 255, 0)
 SPEED = 20
 CENTER = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
-screen = None
-clock = None
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
+pygame.display.set_caption('Змейка')
+clock = pygame.time.Clock()
 
 
 class GameObject:
@@ -154,22 +155,20 @@ def step(snake, apple):
 
 def main():
     """Запустить игру."""
-    global screen, clock
     pygame.init()
     try:
-        screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
-        pygame.display.set_caption('Змейка')
-        clock = pygame.time.Clock()
         snake, apple = Snake(), Apple()
         apple.randomize_position(snake.positions)
-        while handle_keys(snake):
+        while True:
+            clock.tick(SPEED)
+            if not handle_keys(snake):
+                break
             if apple.position is not None:
                 step(snake, apple)
             screen.fill(BOARD_BACKGROUND_COLOR)
             apple.draw()
             snake.draw()
             pygame.display.flip()
-            clock.tick(SPEED)
     finally:
         pygame.quit()
 
